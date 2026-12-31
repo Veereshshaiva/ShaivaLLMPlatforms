@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShaivaLLMPlatforms: one key for many AI models</title>
+<style>
+:root{--bg:#f5f3ee;--ink:#17201d;--mute:#56625d;--line:#d9d4c8;--card:#fffdf8;--accent:#b8461f;--code:#17201d;--codeink:#e9efe9}
+@media(prefers-color-scheme:dark){:root{--bg:#101513;--ink:#e9eee9;--mute:#9aa8a1;--line:#2a332f;--card:#171d1a;--accent:#f08a5d;--code:#070a09}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:inherit}.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+nav{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:20px 0;border-bottom:1px solid var(--line)}
+nav b{letter-spacing:-.01em}nav div{display:flex;gap:20px}nav div a{text-decoration:none;color:var(--mute)}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center;padding:72px 0}
+h1{font:700 clamp(36px,6vw,60px)/1.05 Georgia,serif;letter-spacing:-.02em;margin:0 0 20px}
+h2{font:700 30px/1.2 Georgia,serif;margin:0 0 24px}
+p{color:var(--mute);margin:0 0 16px}
+.btn{display:inline-block;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:600;border:1px solid var(--line);margin:0 8px 8px 0}
+.btn.main{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+pre{background:var(--code);color:var(--codeink);padding:20px;border-radius:12px;overflow-x:auto;font:13px/1.7 ui-monospace,Consolas,monospace;margin:0}
+.route{list-style:none;padding:0;margin:16px 0 0;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.route li{display:flex;justify-content:space-between;padding:12px 16px;border-top:1px solid var(--line)}.route li:first-child{border:0}
+.route span{color:var(--mute)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:32px}
+h3{margin:0 0 6px;font-size:17px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+@media(max-width:800px){.hero{grid-template-columns:1fr;padding:40px 0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><b>ShaivaLLMPlatforms</b><div><a href="#features">Features</a><a href="#setup">Setup</a><a href="https://github.com/veereshshaiva">GitHub</a></div></nav>
+<header class="hero">
+  <div>
+    <h1>One key. Many AI models.</h1>
+    <p>Run your own router on your computer. Add your free provider keys once, and every app talks to one OpenAI-style address. When a provider hits its limit, the next one answers.</p>
+    <a class="btn main" href="#setup">Set it up</a><a class="btn" href="https://github.com/veereshshaiva">View on GitHub</a>
+  </div>
+  <div>
+<pre>curl http://localhost:3001/v1/chat/completions \
+  -H "Authorization: Bearer YOUR_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"model":"auto","messages":
+       [{"role":"user","content":"Hi"}]}'</pre>
+    <ul class="route" aria-label="Example fallback order">
+      <li>1. First provider <span>limit reached</span></li>
+      <li>2. Second provider <span>answers</span></li>
+      <li>3. Third provider <span>standby</span></li>
+    </ul>
+  </div>
+</header>
+<section id="features">
+  <h2>What you get</h2>
+  <div class="grid">
+    <div><h3>Automatic fallback</h3><p>You choose the order. Failed or limited requests move on to the next model.</p></div>
+    <div><h3>Newest models</h3><p>One command asks your providers what they offer today and adds what is missing.</p></div>
+    <div><h3>WhatsApp auto-reply</h3><p>A bot with reply styles, working hours, an away message and chat logs.</p></div>
+    <div><h3>Your keys stay yours</h3><p>Provider keys are stored encrypted in a database on your own machine.</p></div>
+  </div>
+</section>
+<section id="setup">
+  <h2>Set up in three commands</h2>
+  <p>You need Node.js 20.18 or newer. Read START-HERE.md in the project for the settings file and provider keys.</p>
+<pre>npm install
+npm run build
+npm start -w server</pre>
+</section>
+<footer>
+  Made by <a href="https://github.com/veereshshaiva">veereshshaiva</a>. Based on FreeLLMAPI by Tashfeen Ahmed (MIT License).
+  Free limits are set by each provider and can change.
+</footer>
+</div>
+</body>
+</html>

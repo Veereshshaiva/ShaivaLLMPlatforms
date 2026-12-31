@@ -1,0 +1,9 @@
+{
+  "enabled": true,
+  "style": "friendly",
+  "timezone": "Asia/Kolkata",
+  "workingHours": { "start": "09:00", "end": "18:00" },
+  "awayMessage": "Thanks for your message! We are away now and will reply during working hours.",
+  "businessName": "My Business",
+  "businessInfo": "Write your products, prices and timings here."
+}
