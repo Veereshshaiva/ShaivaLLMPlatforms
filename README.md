@@ -16,5 +16,4 @@ See [START-HERE.md](START-HERE.md).
 
 ## Credits and license
 
-Based on [FreeLLMAPI](https://github.com/tashfeenahmed/freellmapi) by Tashfeen Ahmed.
-Changes by [veereshshaiva](https://github.com/veereshshaiva). MIT License, see [LICENSE](LICENSE).
+Developed by [veereshshaiva](https://github.com/veereshshaiva). MIT License, see [LICENSE](LICENSE).
