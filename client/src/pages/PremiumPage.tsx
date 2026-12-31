@@ -46,9 +46,6 @@ export default function AboutPage() {
             <RefreshCw className={sync.isPending ? 'animate-spin' : ''} />Check for updates
           </Button>
         </div>
-        <p className="text-xs text-muted-foreground">
-          Based on FreeLLMAPI by Tashfeen Ahmed, used under the MIT License.
-        </p>
       </div>
     </div>
   )
