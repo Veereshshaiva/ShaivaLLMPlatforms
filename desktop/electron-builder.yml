@@ -34,6 +34,8 @@ asarUnpack:
 extraResources:
   - from: client-dist
     to: client-dist
+  - from: LICENSE.txt
+    to: LICENSE.txt
 mac:
   artifactName: "${productName}-${version}-macos-${arch}.${ext}"
   category: public.app-category.developer-tools
