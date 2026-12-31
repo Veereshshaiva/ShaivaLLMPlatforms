@@ -1,0 +1,31 @@
+name: Build Windows exe
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/windows-exe.yml']
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    # windows-2022: the native SQLite module does not build on newer toolsets.
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: npm ci
+      - run: npm --prefix desktop ci
+      - run: npm run desktop:dist:win
+      - name: Publish the download
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "windows-$GITHUB_RUN_NUMBER" desktop/dist-electron/*-Setup-*.exe \
+            --title "ShaivaLLMPlatforms for Windows (build $GITHUB_RUN_NUMBER)" \
+            --notes "Unsigned installer. Windows may warn: choose More info, then Run anyway."
